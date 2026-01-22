@@ -1,0 +1,169 @@
+// ============================================
+// Global SCSS Styles
+// ============================================
+// This file demonstrates using the shared design tokens
+// from design-tokens.js in SCSS files.
+// 
+// The tokens are auto-generated via: npm run build:tokens
+
+@use "sass:color";
+@use "sass:map";
+@use "./tokens" as *;
+
+// ============================================
+// Additional Custom Mixins
+// ============================================
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-shadow {
+  box-shadow: shadow('md');
+}
+
+// ============================================
+// Global Styles
+// ============================================
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: $font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: color('gray-800');
+  background-color: color('gray-50');
+}
+
+// ============================================
+// D3 Chart Styles
+// ============================================
+.chart-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  .axis {
+    font-size: font-size('sm');
+    
+    path,
+    line {
+      fill: none;
+      stroke: color('gray-200');
+    }
+    
+    text {
+      fill: color('gray-500');
+    }
+  }
+  
+  .bar {
+    fill: $primary;
+    transition: fill 200ms ease;
+    
+    &:hover {
+      fill: $primary-dark;
+    }
+  }
+  
+  .line {
+    fill: none;
+    stroke: $primary;
+    stroke-width: 2;
+  }
+  
+  .dot {
+    fill: $primary;
+    stroke: white;
+    stroke-width: 2;
+  }
+}
+
+// ============================================
+// OpenLayers Map Styles
+// ============================================
+.map-container {
+  width: 100%;
+  height: 400px;
+  border-radius: radius('xl');
+  overflow: hidden;
+  @include card-shadow;
+  
+  @include respond-to('md') {
+    height: 500px;
+  }
+  
+  @include respond-to('lg') {
+    height: 600px;
+  }
+  
+  .ol-control {
+    border-radius: radius('lg');
+    
+    button {
+      background-color: white;
+      color: $primary;
+      
+      &:hover {
+        background-color: $primary;
+        color: white;
+      }
+    }
+  }
+}
+
+// ============================================
+// Component Styles (SCSS-specific)
+// ============================================
+.card-scss {
+  background: white;
+  border-radius: radius('xl');
+  padding: spacing('6');
+  @include card-shadow;
+  
+  &__header {
+    font-size: font-size('xl');
+    font-weight: 600;
+    margin-bottom: spacing('4');
+    color: color('gray-900');
+  }
+  
+  &__content {
+    color: color('gray-600');
+    line-height: 1.6;
+  }
+}
+
+// ============================================
+// Demo: Using both static values and CSS vars
+// ============================================
+.theme-demo {
+  // Using static color (for Sass functions like color.adjust)
+  background-color: $primary;
+  
+  // Using CSS variable reference (for runtime theming)
+  border-color: $color-primary-500;
+  
+  // Direct CSS variable usage
+  color: var(--color-gray-50);
+  
+  &:hover {
+    // Sass color function with static value
+    background-color: color.adjust($primary, $lightness: -10%);
+  }
+}

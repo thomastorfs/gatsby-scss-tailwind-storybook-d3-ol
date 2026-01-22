@@ -1,0 +1,172 @@
+// Button Component Styles
+// Using shared design tokens from tokens.js
+// 
+// The tokens are defined in src/theme/tokens.js and auto-generated
+// to both Tailwind CSS variables and SCSS variables.
+
+@use "sass:color";
+@use "sass:map";
+@use "../styles/tokens" as *;
+
+// Local component variables using shared tokens
+$button-border-radius: radius('lg');
+$button-transition-duration: 200ms;
+
+// Button base styles
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: $button-border-radius;
+  transition: all $button-transition-duration ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  // Color variants using shared color tokens
+  &--primary {
+    background-color: $primary;
+    color: white;
+
+    &:hover:not(.btn--disabled) {
+      background-color: $primary-dark;
+    }
+
+    &:active:not(.btn--disabled) {
+      background-color: color('primary-800');
+    }
+  }
+
+  &--secondary {
+    background-color: $secondary;
+    color: white;
+
+    &:hover:not(.btn--disabled) {
+      background-color: $secondary-dark;
+    }
+
+    &:active:not(.btn--disabled) {
+      background-color: color('secondary-800');
+    }
+  }
+
+  &--success {
+    background-color: $success;
+    color: white;
+
+    &:hover:not(.btn--disabled) {
+      background-color: $success-dark;
+    }
+
+    &:active:not(.btn--disabled) {
+      background-color: color('success-800');
+    }
+  }
+
+  &--danger {
+    background-color: $danger;
+    color: white;
+
+    &:hover:not(.btn--disabled) {
+      background-color: $danger-dark;
+    }
+
+    &:active:not(.btn--disabled) {
+      background-color: color('danger-800');
+    }
+  }
+
+  // Outline variant
+  &--outline {
+    background-color: transparent;
+    border: 2px solid $primary;
+    color: $primary;
+
+    &:hover:not(.btn--disabled) {
+      background-color: color('primary-50');
+    }
+  }
+
+  // Size variants using spacing tokens
+  &--sm {
+    padding: spacing('1') spacing('3');
+    font-size: font-size('sm');
+  }
+
+  &--md {
+    padding: spacing('2') spacing('4');
+    font-size: font-size('base');
+  }
+
+  &--lg {
+    padding: spacing('3') spacing('6');
+    font-size: font-size('lg');
+  }
+
+  // States
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--loading {
+    color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid white;
+      border-top-color: transparent;
+      border-radius: radius('full');
+      animation: btn-spin 0.6s linear infinite;
+    }
+  }
+
+  // Icon support
+  &__icon {
+    margin-right: spacing('2');
+    
+    &--right {
+      margin-right: 0;
+      margin-left: spacing('2');
+    }
+  }
+
+  // Full width modifier
+  &--full-width {
+    width: 100%;
+  }
+}
+
+// Loading animation
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive adjustments using shared breakpoints
+@include respond-to('md') {
+  .btn {
+    &--sm {
+      padding: spacing('2') spacing('4');
+    }
+
+    &--md {
+      padding: spacing('3') spacing('5');
+    }
+
+    &--lg {
+      padding: spacing('4') spacing('8');
+    }
+  }
+}

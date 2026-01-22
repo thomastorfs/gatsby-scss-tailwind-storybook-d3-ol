@@ -1,0 +1,82 @@
+/* Global CSS with Tailwind CSS v3 */
+
+/* Tailwind v3 directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * With Tailwind v3 + tailwind.config.js, all tokens from design-tokens.js
+ * are automatically available as Tailwind utilities:
+ * 
+ * Colors:     text-primary-500, bg-secondary-200, border-danger-500
+ * Spacing:    p-4, m-8, gap-6
+ * Font sizes: text-sm, text-lg, text-2xl
+ * Radius:     rounded-md, rounded-lg, rounded-full
+ * Shadows:    shadow-sm, shadow-md, shadow-lg
+ * etc.
+ */
+
+/* Custom base styles */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-gray-900;
+  }
+  
+  h1 { @apply text-4xl; }
+  h2 { @apply text-3xl; }
+  h3 { @apply text-2xl; }
+  h4 { @apply text-xl; }
+  h5 { @apply text-lg; }
+  h6 { @apply text-base; }
+  
+  a {
+    @apply text-primary-600 hover:text-primary-700 transition-colors;
+  }
+  
+  code {
+    @apply font-mono text-sm bg-gray-100 px-1 py-0.5 rounded;
+  }
+  
+  pre {
+    @apply font-mono text-sm bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto;
+  }
+}
+
+/* Custom component styles using @apply */
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary-500 text-white rounded-lg hover:bg-secondary-600 transition-colors;
+  }
+  
+  .btn-success {
+    @apply px-4 py-2 bg-success-500 text-white rounded-lg hover:bg-success-600 transition-colors;
+  }
+  
+  .btn-danger {
+    @apply px-4 py-2 bg-danger-500 text-white rounded-lg hover:bg-danger-600 transition-colors;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg p-6;
+  }
+}
+
+/* Custom utility styles */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

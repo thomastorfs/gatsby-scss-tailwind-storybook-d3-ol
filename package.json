@@ -1,0 +1,50 @@
+{
+  "name": "gatsby-scss-tailwind-storybook-d3-openlayers",
+  "version": "1.0.0",
+  "description": "Gatsby 5 project with SCSS, Tailwind CSS, Storybook, D3, and OpenLayers",
+  "private": true,
+  "scripts": {
+    "develop": "npm run build:tokens && gatsby develop",
+    "start": "npm run build:tokens && gatsby develop",
+    "build": "npm run build:tokens && gatsby build",
+    "serve": "gatsby serve",
+    "clean": "gatsby clean",
+    "storybook": "npm run build:tokens && storybook dev -p 6006",
+    "build-storybook": "npm run build:tokens && storybook build",
+    "build:tokens": "node scripts/generate-scss-tokens.js"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "gatsby": "^5.13.0",
+    "gatsby-plugin-postcss": "^6.13.0",
+    "gatsby-plugin-sass": "^6.13.0",
+    "ol": "^10.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "@storybook/addon-essentials": "^8.6.15",
+    "@storybook/addon-interactions": "^8.6.15",
+    "@storybook/addon-links": "^8.4.0",
+    "@storybook/blocks": "^8.4.0",
+    "@storybook/react": "^8.4.0",
+    "@storybook/react-webpack5": "^8.4.0",
+    "@storybook/test": "^8.4.0",
+    "autoprefixer": "^10.4.20",
+    "babel-loader": "^9.2.1",
+    "babel-plugin-remove-graphql-queries": "^5.13.0",
+    "css-loader": "^7.1.0",
+    "postcss": "^8.4.47",
+    "postcss-loader": "^8.1.0",
+    "sass-embedded": "^1.83.0",
+    "sass-loader": "^16.0.0",
+    "storybook": "^8.4.0",
+    "style-loader": "^4.0.0",
+    "tailwindcss": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

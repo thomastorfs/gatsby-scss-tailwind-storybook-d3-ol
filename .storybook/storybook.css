@@ -1,0 +1,9 @@
+/**
+ * Storybook CSS Entry Point
+ * 
+ * Imports Tailwind CSS with theme from design-tokens.js via tailwind.config.js
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
